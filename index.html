@@ -7,7 +7,7 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-<title>Fraction Shooter</title>
+<title>Fraction Shooter G+L+</title>
 
 <style>
 
@@ -134,10 +134,13 @@ button:focus-visible {
     padding: 2px;
 }
 
-#endGameBtn {
+#clearBtn {
     background: #a52222;
 }
 
+#upBtn{
+    background: #187a32;
+}
 /* ========================================
    テンキー
 ======================================== */
@@ -177,7 +180,7 @@ button:focus-visible {
 }
 
 #padClear {
-    background: #a33;
+    background: #a52222;
 }
 
 #padFire {
@@ -327,7 +330,7 @@ button:focus-visible {
         </button>
 
         <button id="clearBtn" class="controlBtn">
-            全削除
+            削除
         </button>
 
         <button id="leftBtn" class="controlBtn">
@@ -374,9 +377,9 @@ button:focus-visible {
             <button class="numBtn" data-num="8">8</button>
             <button class="numBtn" data-num="9">9</button>
 
-            <button class="numBtn" id="padClear">C</button>
+            <button class="numBtn" id="padClear">削除</button>
             <button class="numBtn" data-num="0">0</button>
-            <button class="numBtn" id="padFire">発射</button>
+            <button class="numBtn" id="padFire">攻撃</button>
 
         </div>
 
@@ -397,9 +400,6 @@ button:focus-visible {
 </div>
 
 
-<!-- ========================================
-     モード選択
-======================================== -->
 
 <!-- ========================================
      モード選択
@@ -1686,8 +1686,8 @@ function draw() {
         80
     );
 
+    //現在のレベル
     ctx.font = "24px Arial";
-
     ctx.fillStyle = "cyan";
 
     ctx.fillText(
@@ -1951,9 +1951,6 @@ document.getElementById("endGameBtn").addEventListener(
 /* ========================================
    モード選択
 ======================================== */
-/* ========================================
-   モード選択・説明画面
-======================================== */
 
 const modeSelectScreen =
     document.getElementById("modeSelectScreen");
@@ -1993,9 +1990,9 @@ function showMenuScreen(screen) {
 }
 
 
-// ========================================
-// モード選択
-// ========================================
+/* ========================================
+   モード選択
+   ======================================*/
 
 function selectGameMode(mode) {
 
@@ -2088,7 +2085,7 @@ function showExplanation() {
 
             <p>
                 <strong>
-                    最小公倍数で通分すると
+                    同じ分母にできる数字の中で一番小さい数字で通分すると
                     ＋10点のボーナス！
                 </strong>
             </p>
